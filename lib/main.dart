@@ -3,23 +3,61 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import 'catalog/catalog.dart';
-import 'catalog/demo.dart';
+import 'catalog/storage.dart';
 import 'ui/browse.dart';
 import 'ui/details.dart';
 import 'ui/editor.dart';
 import 'ui/widgets.dart';
 
-void main() {
-  const demo = bool.fromEnvironment('DEMO', defaultValue: true);
-  runApp(
-    ProviderScope(
-      overrides: [
-        repositoryProvider.overrideWithValue(
-          MemoryRepository(Catalog(demo ? demoEntries : [])),
+void main() => runApp(const StorageGate());
+
+class StorageGate extends StatefulWidget {
+  const StorageGate({super.key});
+  @override
+  State<StorageGate> createState() => _StorageGateState();
+}
+
+class _StorageGateState extends State<StorageGate> {
+  late Future<EncryptedRepository> opening = EncryptedRepository.onDevice();
+
+  @override
+  Widget build(BuildContext context) => FutureBuilder<EncryptedRepository>(
+    future: opening,
+    builder: (context, snapshot) {
+      if (snapshot.hasData) {
+        return ProviderScope(
+          overrides: [
+            repositoryProvider.overrideWithValue(snapshot.requireData),
+          ],
+          child: const FolderFind(),
+        );
+      }
+      return MaterialApp(
+        debugShowCheckedModeBanner: false,
+        home: Scaffold(
+          body: Center(
+            child: snapshot.hasError
+                ? Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      const EmptyState(
+                        'Storage unavailable',
+                        'Unlock this phone and retry. Do not uninstall FolderFind or clear its data.',
+                        icon: Icons.lock_outline,
+                      ),
+                      FilledButton(
+                        onPressed: () => setState(
+                          () => opening = EncryptedRepository.onDevice(),
+                        ),
+                        child: const Text('Retry'),
+                      ),
+                    ],
+                  )
+                : const CircularProgressIndicator(),
+          ),
         ),
-      ],
-      child: const FolderFind(),
-    ),
+      );
+    },
   );
 }
 

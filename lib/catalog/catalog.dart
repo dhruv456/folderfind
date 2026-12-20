@@ -72,7 +72,7 @@ class Catalog {
 
 abstract interface class CatalogRepository {
   Catalog read();
-  void write(Catalog next);
+  Future<void> write(Catalog next);
 }
 
 class MemoryRepository implements CatalogRepository {
@@ -81,11 +81,13 @@ class MemoryRepository implements CatalogRepository {
   @override
   Catalog read() => _data;
   @override
-  void write(Catalog next) => _data = next;
+  Future<void> write(Catalog next) async {
+    _data = next;
+  }
 }
 
 final repositoryProvider = Provider<CatalogRepository>(
-  (ref) => MemoryRepository(Catalog([])),
+  (ref) => throw StateError('Storage has not opened'),
 );
 final catalogProvider = NotifierProvider<CatalogController, Catalog>(
   CatalogController.new,
@@ -95,10 +97,17 @@ class CatalogController extends Notifier<Catalog> {
   @override
   Catalog build() => ref.watch(repositoryProvider).read();
 
-  void _commit(Iterable<Entry> entries) {
-    final next = Catalog(entries);
-    ref.read(repositoryProvider).write(next);
-    state = next;
+  bool _writing = false;
+  Future<void> _commit(Iterable<Entry> entries) async {
+    if (_writing) throw StateError('A write is already in progress.');
+    _writing = true;
+    try {
+      final next = Catalog(entries);
+      await ref.read(repositoryProvider).write(next);
+      state = next;
+    } finally {
+      _writing = false;
+    }
   }
 
   void _validateParent(String? parent, bool folder) {
@@ -107,7 +116,7 @@ class CatalogController extends Notifier<Catalog> {
     }
   }
 
-  void save({
+  Future<void> save({
     String? id,
     String? parent,
     required String name,
@@ -132,23 +141,23 @@ class CatalogController extends Notifier<Catalog> {
       note: note.trim(),
       picture: picture,
     );
-    _commit({...state.records, item.id: item}.values);
+    return _commit({...state.records, item.id: item}.values);
   }
 
-  void batch(String parent, String raw) {
+  Future<void> batch(String parent, String raw) {
     _validateParent(parent, false);
     final names = documentNames(raw);
     if (names.isEmpty) throw ArgumentError('Enter a document name.');
-    _commit([
+    return _commit([
       ...state.records.values,
       for (final name in names) Entry(const Uuid().v4(), parent, name),
     ]);
   }
 
-  void remove(String id) {
+  Future<void> remove(String id) {
     if (state.children(id).isNotEmpty) {
       throw StateError('Only empty folders can be deleted.');
     }
-    _commit(state.records.values.where((e) => e.id != id));
+    return _commit(state.records.values.where((e) => e.id != id));
   }
 }

@@ -6,7 +6,9 @@ FolderFind helps people find original papers at home. Search for a document, the
 
 <img src="docs/preview/home.png" width="30%" alt="FolderFind home"> <img src="docs/preview/bedroom.png" width="30%" alt="Bedroom with three wardrobes and an AC warranty"> <img src="docs/preview/trail.png" width="30%" alt="Visual location trail">
 
-This Flutter build uses an in-memory catalog. **Use sample information only.** Restarting the app resets the catalog. Illustrations stand in for camera photos. Encrypted storage, camera capture and device authentication are still pending.
+Version 0.2 starts with an empty catalog. Folders, documents, notes, icons and illustration choices persist across restarts. The screenshots show example records. Camera capture and app lock are pending.
+
+**The only copy is on this phone.** Clearing app data or uninstalling FolderFind erases the catalog. This build has no export or recovery feature. Avoid sensitive records while testing the debug build.
 
 - [Product requirements v0.4](docs/PRD.md)
 - [Interactive wireframes](docs/wireframes.html) — open locally in a browser
@@ -24,14 +26,18 @@ flutter devices
 flutter run
 ```
 
-The default preview includes the sample household. To try a blank catalog, use `flutter run --dart-define=DEMO=false`.
-
 ### Try the main flows
 
-1. Open Bedroom. Three wardrobes and the AC warranty belong directly to the room.
-2. Search for “10th”. Tap the wardrobe image to enlarge it. Return to the trail and choose **View folder contents** to highlight the marksheet.
-3. Search for “pass”. Compare the locations of the two passports.
-4. Add an empty folder, then add multiple documents with one name per line. Try deleting the folder before and after deleting its contents.
+1. Add a Bedroom folder, then add an AC warranty document directly inside it.
+2. Add a wardrobe and file inside the room. Enter several document names in one batch.
+3. Close and reopen the app. Search for a document and follow its location trail.
+4. Rename a folder, then confirm the search result reflects its new path.
+
+### Local storage
+
+Drift opens an encrypted SQLite database on a background isolate using SQLite3MultipleCiphers. The Android Keystore protects the wrapping key for a randomly generated database secret. Both the wrapped secret and the database live in app-private, backup-excluded storage. A failed unlock shows a retry screen and does not reset the database.
+
+Writes run inside transactions. The catalog updates only after commit. Foreign keys restrict folder deletion, and triggers enforce valid parent folders and fixed locations. The schema starts at version 1.
 
 ### Verify
 

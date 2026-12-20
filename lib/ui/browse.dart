@@ -267,9 +267,9 @@ class _BrowseState extends ConsumerState<Browse> {
                                             ),
                                             Text(
                                               counts(data, e.id),
-                                              style: Theme.of(
-                                                context,
-                                              ).textTheme.bodySmall,
+                                              style: Theme.of(context)
+                                                  .textTheme
+                                                  .bodySmall,
                                             ),
                                           ],
                                         ),
@@ -303,7 +303,7 @@ class _BrowseState extends ConsumerState<Browse> {
                 const Padding(
                   padding: EdgeInsets.only(top: 20),
                   child: Text(
-                    'Preview · Changes reset when the app restarts.',
+                    'Encrypted on this phone · No backup',
                     style: TextStyle(fontSize: 12),
                   ),
                 ),

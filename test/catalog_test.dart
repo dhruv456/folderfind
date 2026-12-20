@@ -6,7 +6,7 @@ import 'package:folderfind/catalog/demo.dart';
 class FailedRepository extends MemoryRepository {
   FailedRepository() : super(Catalog(demoEntries));
   @override
-  void write(Catalog next) => throw StateError('Out of space');
+  Future<void> write(Catalog next) => throw StateError('Out of space');
 }
 
 void main() {
@@ -30,8 +30,8 @@ void main() {
     expect(children.where((e) => e.isFolder), hasLength(3));
     expect(children.singleWhere((e) => !e.isFolder).name, 'AC warranty');
   });
-  test('finds notes and same-name records, exact document first', () {
-    controller.save(name: 'Passport', icon: FolderIcon.folder);
+  test('finds notes and same-name records, exact document first', () async {
+    await controller.save(name: 'Passport', icon: FolderIcon.folder);
     final results = read().search('  PASSport ');
     expect(results.map((e) => e.id).take(2), ['passport1', 'passport2']);
     expect(read().location(results.first.parent), 'Home office → Desk drawer');
@@ -42,9 +42,9 @@ void main() {
   });
   test(
     'renaming an ancestor changes the trail without mutating descendants',
-    () {
+    () async {
       final previous = read().records['10th'];
-      controller.save(
+      await controller.save(
         id: 'bedroom',
         name: 'Main bedroom',
         icon: FolderIcon.room,
@@ -56,15 +56,18 @@ void main() {
       expect(read().records['10th'], same(previous));
     },
   );
-  test('batch trims names, skips blanks and keeps duplicate IDs distinct', () {
-    controller.batch('box', ' Test \r\n\nTest\n  ');
-    final docs = read().children('box');
-    expect(docs.map((e) => e.name), ['Test', 'Test']);
-    expect(docs.first.id, isNot(docs.last.id));
-  });
+  test(
+    'batch trims names, skips blanks and keeps duplicate IDs distinct',
+    () async {
+      await controller.batch('box', ' Test \r\n\nTest\n  ');
+      final docs = read().children('box');
+      expect(docs.map((e) => e.name), ['Test', 'Test']);
+      expect(docs.first.id, isNot(docs.last.id));
+    },
+  );
   test(
     'invalid edits and nonempty folder deletion leave records untouched',
-    () {
+    () async {
       final before = read();
       expect(() => controller.remove('brown'), throwsStateError);
       expect(() => controller.save(name: 'Orphan'), throwsStateError);
@@ -78,17 +81,17 @@ void main() {
       );
       expect(() => controller.batch('ac', 'Bad'), throwsStateError);
       expect(read(), same(before));
-      controller.remove('box');
+      await controller.remove('box');
       expect(read().records.containsKey('box'), isFalse);
     },
   );
-  test('a failed batch leaves no partial records', () {
+  test('a failed batch leaves no partial records', () async {
     final scope = ProviderContainer(
       overrides: [repositoryProvider.overrideWithValue(FailedRepository())],
     );
     addTearDown(scope.dispose);
-    expect(
-      () => scope.read(catalogProvider.notifier).batch('box', 'A\nB'),
+    await expectLater(
+      scope.read(catalogProvider.notifier).batch('box', 'A\nB'),
       throwsStateError,
     );
     expect(scope.read(catalogProvider).children('box'), isEmpty);

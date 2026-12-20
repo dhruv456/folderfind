@@ -177,9 +177,9 @@ class SettingsPage extends StatelessWidget {
     body: ListView(
       padding: const EdgeInsets.all(16),
       children: const [
-        Heading('Preview storage'),
+        Heading('Encrypted storage'),
         Text(
-          'Changes are held in memory and reset when the app restarts. Use sample information only.',
+          'Your catalog stays on this phone. Uninstalling FolderFind or clearing app data deletes it. There is no backup yet.',
         ),
         Heading('Privacy'),
         ListTile(

@@ -40,12 +40,13 @@ Future<void> confirmDelete(
   if (!context.mounted || ok != true) return;
   final controller = ref.read(catalogProvider.notifier);
   try {
-    controller.remove(entry.id);
-    context.pop();
-  } on StateError catch (error) {
-    ScaffoldMessenger.of(
-      context,
-    ).showSnackBar(SnackBar(content: Text(error.message)));
+    await controller.remove(entry.id);
+    if (context.mounted) context.pop();
+  } catch (_) {
+    if (!context.mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: const Text('Couldn’t delete. Please try again.')),
+    );
   }
 }
 
@@ -164,14 +165,16 @@ class _EditorState extends ConsumerState<Editor> {
     }
   }
 
+  bool saving = false;
   Future<void> save() async {
+    if (saving) return;
     if (ref.read(catalogProvider).records.isEmpty) {
       final ok = await showDialog<bool>(
         context: context,
         builder: (context) => AlertDialog(
-          title: const Text('Temporary preview'),
+          title: const Text('Only on this phone'),
           content: const Text(
-            'Use sample information only. All changes disappear when the app restarts.',
+            'Your catalog is encrypted on this phone. Uninstalling FolderFind, clearing app data or losing this phone can erase your records. There is no backup yet.',
           ),
           actions: [
             TextButton(
@@ -187,12 +190,13 @@ class _EditorState extends ConsumerState<Editor> {
       );
       if (ok != true || !mounted) return;
     }
+    setState(() => saving = true);
     final controller = ref.read(catalogProvider.notifier);
     try {
       if (batch) {
-        controller.batch(parent!, name.text);
+        await controller.batch(parent!, name.text);
       } else {
-        controller.save(
+        await controller.save(
           id: widget.id,
           parent: parent,
           name: name.text,
@@ -201,8 +205,10 @@ class _EditorState extends ConsumerState<Editor> {
           picture: picture,
         );
       }
-      context.pop();
+      if (mounted) context.pop();
     } catch (_) {
+      if (!mounted) return;
+      setState(() => saving = false);
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: const Text('Couldn’t save. Your input is still here.'),
@@ -321,7 +327,7 @@ class _EditorState extends ConsumerState<Editor> {
                 width: double.infinity,
                 height: 50,
                 child: FilledButton(
-                  onPressed: name.text.trim().isEmpty ? null : save,
+                  onPressed: saving || name.text.trim().isEmpty ? null : save,
                   child: Text(
                     batch
                         ? 'Save ${count(documentNames(name.text).length, 'document')}'
