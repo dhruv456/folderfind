@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FolderFind Android wireframes</title>
+<style>
+html{color-scheme:light dark}body{margin:12px auto;max-width:840px;padding:0 6px}
+.stage{background:radial-gradient(circle,#89969144 1px, transparent 1px) 0 0/16px 16px}
+</style>
+</head>
+<body>
+<div id="ff04">
+<style>
+#ff04{--paper:light-dark(#fcfdfb,#18201f);--ink:light-dark(#182e2d,#edf5f2);--quiet:light-dark(#546866,#b2c4bf);--line:light-dark(#d9e3df,#394d48);--soft:light-dark(#eff4f1,#243430);--mint:light-dark(#d2f1e6,#234e44);--teal:light-dark(#086758,#81dfc7);--on:light-dark(white,#072d29);font:14px/1.4 Roboto,Arial,sans-serif;color:var(--ink);container-type:inline-size}
+#ff04 *{box-sizing:border-box}
+#ff04 :is(button,input,textarea,select){font:inherit;color:inherit;border:none;background:none;padding:0;min-width:0}
+#ff04 button{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px;font-weight:500;cursor:pointer;overflow-wrap:anywhere}
+#ff04 button:hover{background-color:var(--soft);filter:brightness(.96)}
+#ff04 button:disabled{opacity:.45;cursor:default}
+#ff04 svg{flex-shrink:0}
+#ff04 .board{display:grid;grid-template-columns:204px minmax(0,1fr);border:1px solid var(--line);border-radius:20px;overflow:hidden}
+#ff04 aside{background:var(--paper);border-right:1px solid var(--line);padding:21px 12px;display:flex;flex-direction:column}
+#ff04 .meta{padding:0 7px 18px;font-size:18px;font-weight:600;letter-spacing:-.4px}
+#ff04 small{display:block;color:var(--quiet);font-size:12px;font-weight:400;letter-spacing:0;line-height:1.45;margin-top:3px}
+#ff04 aside button{width:100%;justify-content:start;border-radius:9px;padding:0 8px;font-size:13px;text-align:left}
+#ff04 aside .row button{width:40px}#ff04 aside .row{white-space:nowrap;gap:3px}
+#ff04 .section{border-top:1px solid var(--line);font-weight:600;border-radius:0;min-height:46px}
+#ff04 .idx{font-size:11px;font-variant-numeric:tabular-nums;color:var(--quiet);width:20px}
+#ff04 .active,#ff04 .active:hover{background:var(--mint);color:var(--teal)}
+#ff04 .stage{display:grid;grid-template-columns:minmax(0,1fr);place-items:center;padding:24px 12px}
+#ff04 .phone{width:min(100%,362px);height:714px;border:5px solid light-dark(#233332,#556562);border-radius:35px;background:var(--paper);display:flex;flex-direction:column;position:relative;overflow:hidden;box-shadow:0 10px 24px #142c2917}
+#ff04 .status{padding:10px 21px 4px;display:flex;align-items:center;gap:5px;font-weight:600;font-size:12px}
+#ff04 .status svg{height:14px;width:15px}
+#ff04 .gesture{height:4px;border-radius:9px;background:var(--ink);width:100px;margin:9px auto;flex:none}
+#ff04 .view{overflow:auto;flex:1;scrollbar-width:thin;padding:0 17px 12px;overflow-wrap:anywhere}
+#ff04 .bar,#ff04 .row{display:flex;align-items:center;gap:8px}
+#ff04 .bar{margin:6px -6px 13px;min-height:45px}
+#ff04 .grow{flex:1;min-width:0}
+#ff04 .icon{min-width:40px;border-radius:50%}
+#ff04 .brand{font-size:23px;letter-spacing:-.9px;font-weight:600;display:flex;align-items:center;gap:9px;margin-left:6px}
+#ff04 .logo{background:var(--teal);color:var(--on);padding:7px;display:flex;border-radius:11px}
+#ff04 h2,#ff04 h3{font:600 19px/1.3 Roboto,Arial,sans-serif;letter-spacing:-.4px;margin:0}
+#ff04 h3{font-size:16px;margin:19px 0 12px}
+#ff04 .search{border-radius:28px;background:var(--soft);width:100%;padding:0 15px;justify-content:start;gap:12px;height:51px;font-size:14px;color:var(--quiet);font-weight:400}
+#ff04 .cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+#ff04 .tile{display:block;text-align:left;border:1px solid var(--line);border-radius:16px;overflow:hidden;padding-bottom:11px}
+#ff04 .tile strong,#ff04 .tile small{display:block;margin-left:12px;margin-right:6px}
+#ff04 .tile strong{margin-top:10px;font-size:15px}
+#ff04 .art{width:100%;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr);place-items:center;overflow:hidden;background:var(--soft);color:var(--teal);height:100px}
+#ff04 .scene{width:100%;height:100%;display:block}
+#ff04 .art>.lucide{width:32px;height:32px}
+#ff04 .thumb{width:54px;height:52px;border-radius:12px;flex:none}
+#ff04 .thumb>.lucide{width:23px;height:23px}
+#ff04 .entry{width:100%;text-align:left;justify-content:start;padding:10px 0;border-bottom:1px solid var(--line);gap:11px;font-size:15px}
+#ff04 .entry>.lucide,#ff04 .muted{color:var(--quiet)}
+#ff04 .fab,#ff04 .primary,#ff04 .outline{border-radius:26px;padding:0 18px;min-height:46px;font-weight:600}
+#ff04 .fab,#ff04 .primary{background:var(--teal);color:var(--on)}
+#ff04 .fab{border-radius:17px;min-height:53px;box-shadow:0 3px 6px #08292026}
+#ff04 .outline{border:1px solid var(--line);color:var(--teal)}
+#ff04 .primary:hover,#ff04 .fab:hover{background:var(--teal);filter:brightness(1.1)}
+#ff04 .bottom{padding:8px 17px;display:flex;justify-content:end;gap:10px}
+#ff04 .wide{width:100%}
+#ff04 .center{text-align:center;margin:52px 6px 18px}
+#ff04 .center .logo{width:70px;height:70px;margin:0 auto 22px;place-items:center;display:grid;background:var(--mint);color:var(--teal);border-radius:22px}
+#ff04 .center svg{width:34px;height:34px}
+#ff04 p{margin:8px 0 15px;line-height:1.55;color:var(--quiet)}
+#ff04 .crumb{display:flex;align-items:center;flex-wrap:wrap;gap:4px;color:var(--teal);margin-bottom:12px;font-size:12px}
+#ff04 .crumb button{min-height:29px}
+#ff04 .hero{display:block;width:100%;border-radius:16px;overflow:hidden;margin:10px 0}
+#ff04 .hero .art{height:142px}
+#ff04 .view:has(.cards):has(.entry) .hero .art{height:72px}#ff04 .view:has(.cards):has(.entry) .hero{margin:0}#ff04 .view:has(.cards):has(.entry) h3{margin:12px 0 5px}#ff04 .view:has(.cards):has(.entry) .tile strong{margin-top:5px}#ff04 .view:has(.cards):has(.entry) .tile{padding-bottom:6px}
+#ff04 .link{color:var(--teal);font-weight:600}
+#ff04 .danger{color:light-dark(#b12929,#ffaaa3)}
+#ff04 .trail{display:flex;align-items:center;gap:14px;position:relative;margin:15px 0}
+#ff04 .trail+.trail:before{content:"";height:15px;border-left:2px dashed var(--line);position:absolute;top:-15px;left:37px}
+#ff04 .trail .thumb{width:76px;height:59px}
+#ff04 .trail button{text-align:left;justify-content:start}
+#ff04 label{display:block;margin:18px 0 6px;font-size:13px;font-weight:600}
+#ff04 .field{width:100%;padding:13px;border:1px solid var(--line);border-radius:11px;font-size:16px;resize:vertical}
+#ff04 .note{padding:13px;border-radius:12px;background:var(--soft);font-size:13px}
+#ff04 .overlay{position:absolute;inset:0;background:#0d1f2066;display:flex;align-items:center;justify-content:center;padding:18px;z-index:4}
+#ff04 .panel{background:var(--paper);border-radius:24px;padding:22px;width:100%;max-height:100%;overflow:auto}
+#ff04 .sheet{align-items:end;padding:0}
+#ff04 .sheet .panel{border-radius:25px 25px 0 0;padding-bottom:30px}
+#ff04 .panel .primary,#ff04 .panel .outline{margin-top:9px;width:100%}
+#ff04 .compact{display:none}
+#ff04 .lens{display:block;overflow:auto;margin:65px 0 18px}
+#ff04 .lens .art{height:auto;aspect-ratio:1.42}
+#ff04 .lens.zoom .art{width:170%}
+#ff04 .pick{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+#ff04 .pick button{flex-direction:column;padding:11px 0;font-size:12px;border-radius:13px}
+@container(max-width:604px){#ff04 aside{display:none}#ff04 .board{display:block}#ff04 .compact{display:flex;align-items:center;padding:5px;background:var(--paper)}#ff04 .compact select{flex:1;font-size:14px}#ff04 .stage{padding:9px 2px}#ff04 .view{padding-inline:13px}}
+</style>
+<div class="board"><aside></aside><div><div class="compact"></div><div class="stage viz-dotted-background"><div class="phone" aria-label="FolderFind Android prototype"></div></div></div></div>
+<script>
+(()=>{
+const root=document.getElementById('ff04'),$=q=>root.querySelector(q),phone=$('.phone')
+const groups=[
+['Browse','layers','Home grid','Home list','Bedroom','Wardrobe','Shelf','File contents','Empty folder','First launch'],
+['Find','search','Search','Matching papers','Same name','No results','Location trail','Photo viewer','Located paper'],
+['Organize','folder-plus','Add menu','New folder','Choose icon','First save','Add document','Bulk entry','Retry batch','Edit folder','Edit document'],
+['Photos','camera','Camera access','Access denied','Camera','Preview','Replace photo','Remove photo','Document photo'],
+['Delete','trash-2','Delete paper','Folder in use','Delete empty folder'],
+['Privacy','shield-check','Settings','Enable lock','Screen lock needed','Locked app','Device credential']]
+const pages=groups.flatMap(g=>g.slice(2)),icons={Folder:'folder',Room:'bed-double',Wardrobe:'door-closed',Shelf:'columns-3',Drawer:'archive',Box:'box',File:'folders',Bag:'backpack',Locker:'vault'}
+const esc=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+/*ISC License
+
+Copyright (c) 2026 Lucide Icons and Contributors
+
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+
+---
+
+The following Lucide icons are derived from the Feather project:
+
+airplay, alert-circle, alert-octagon, alert-triangle, aperture, arrow-down-circle, arrow-down-left, arrow-down-right, arrow-down, arrow-left-circle, arrow-left, arrow-right-circle, arrow-right, arrow-up-circle, arrow-up-left, arrow-up-right, arrow-up, at-sign, calendar, cast, check, chevron-down, chevron-left, chevron-right, chevron-up, chevrons-down, chevrons-left, chevrons-right, chevrons-up, circle, clipboard, clock, code, columns, command, compass, corner-down-left, corner-down-right, corner-left-down, corner-left-up, corner-right-down, corner-right-up, corner-up-left, corner-up-right, crosshair, database, divide-circle, divide-square, dollar-sign, download, external-link, feather, frown, hash, headphones, help-circle, info, italic, key, layout, life-buoy, link-2, link, loader, lock, log-in, log-out, maximize, meh, minimize, minimize-2, minus-circle, minus-square, minus, monitor, moon, more-horizontal, more-vertical, move, music, navigation-2, navigation, octagon, pause-circle, percent, plus-circle, plus-square, plus, power, radio, rss, search, server, share, shopping-bag, sidebar, smartphone, smile, square, table-2, tablet, target, terminal, trash-2, trash, triangle, tv, type, upload, x-circle, x-octagon, x-square, x, zoom-in, zoom-out
+
+The MIT License (MIT) (for the icons listed above)
+
+Copyright (c) 2013-present Cole Bemis
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+*/
+const glyphs={"layers":"<path d='M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z'/><path d='M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12'/><path d='M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17'/>","search":"<path d='m21 21-4.34-4.34'/><circle cx='11' cy='11' r='8'/>","folder-plus":"<path d='M12 10v6'/><path d='M9 13h6'/><path d='M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z'/>","camera":"<path d='M13.997 4a2 2 0 0 1 1.76 1.05l.486.9A2 2 0 0 0 18.003 7H20a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h1.997a2 2 0 0 0 1.759-1.048l.489-.904A2 2 0 0 1 10.004 4z'/><circle cx='12' cy='13' r='3'/>","trash-2":"<path d='M10 11v6'/><path d='M14 11v6'/><path d='M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6'/><path d='M3 6h18'/><path d='M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2'/>","shield-check":"<path d='M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z'/><path d='m9 12 2 2 4-4'/>","folder":"<path d='M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z'/>","bed-double":"<path d='M2 20v-8a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v8'/><path d='M4 10V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v4'/><path d='M12 4v6'/><path d='M2 18h20'/>","door-closed":"<path d='M10 12h.01'/><path d='M18 20V6a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v14'/><path d='M2 20h20'/>","columns-3":"<rect width='18' height='18' x='3' y='3' rx='2'/><path d='M9 3v18'/><path d='M15 3v18'/>","archive":"<rect width='20' height='5' x='2' y='3' rx='1'/><path d='M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8'/><path d='M10 12h4'/>","box":"<path d='M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z'/><path d='m3.3 7 8.7 5 8.7-5'/><path d='M12 22V12'/>","folders":"<path d='M20 5a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h2.5a1.5 1.5 0 0 1 1.2.6l.6.8a1.5 1.5 0 0 0 1.2.6z'/><path d='M3 8.268a2 2 0 0 0-1 1.738V19a2 2 0 0 0 2 2h11a2 2 0 0 0 1.732-1'/>","backpack":"<path d='M4 10a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z'/><path d='M8 10h8'/><path d='M8 18h8'/><path d='M8 22v-6a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v6'/><path d='M9 6V4a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2'/>","vault":"<rect width='18' height='18' x='3' y='3' rx='2'/><circle cx='7.5' cy='7.5' r='.5' fill='currentColor'/><path d='m7.9 7.9 2.7 2.7'/><circle cx='16.5' cy='7.5' r='.5' fill='currentColor'/><path d='m13.4 10.6 2.7-2.7'/><circle cx='7.5' cy='16.5' r='.5' fill='currentColor'/><path d='m7.9 16.1 2.7-2.7'/><circle cx='16.5' cy='16.5' r='.5' fill='currentColor'/><path d='m13.4 13.4 2.7 2.7'/><circle cx='12' cy='12' r='2'/>","bed":"<path d='M2 4v16'/><path d='M2 8h18a2 2 0 0 1 2 2v10'/><path d='M2 17h20'/><path d='M6 8v9'/>","sofa":"<path d='M20 9V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v3'/><path d='M2 16a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-5a2 2 0 0 0-4 0v1.5a.5.5 0 0 1-.5.5h-11a.5.5 0 0 1-.5-.5V11a2 2 0 0 0-4 0z'/><path d='M4 18v2'/><path d='M20 18v2'/><path d='M12 4v9'/>","file":"<path d='M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z'/><path d='M14 2v5a1 1 0 0 0 1 1h5'/>","file-text":"<path d='M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z'/><path d='M14 2v5a1 1 0 0 0 1 1h5'/><path d='M10 9H8'/><path d='M16 13H8'/><path d='M16 17H8'/>","home":"<path d='M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8'/><path d='M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z'/>","form":"<path d='M4 14h6'/><path d='M4 2h10'/><rect x='4' y='18' width='16' height='4' rx='1'/><rect x='4' y='6' width='16' height='4' rx='1'/>","replace":"<path d='M14 4a1 1 0 0 1 1-1'/><path d='M15 10a1 1 0 0 1-1-1'/><path d='M21 4a1 1 0 0 0-1-1'/><path d='M21 9a1 1 0 0 1-1 1'/><path d='m3 7 3 3 3-3'/><path d='M6 10V5a2 2 0 0 1 2-2h2'/><rect x='3' y='14' width='7' height='7' rx='1'/>","delete":"<path d='M10 5a2 2 0 0 0-1.344.519l-6.328 5.74a1 1 0 0 0 0 1.481l6.328 5.741A2 2 0 0 0 10 19h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2z'/><path d='m12 9 6 6'/><path d='m18 9-6 6'/>","settings":"<path d='M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915'/><circle cx='12' cy='12' r='3'/>","pin":"<path d='M12 17v5'/><path d='M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z'/>","arrow-left":"<path d='m12 19-7-7 7-7'/><path d='M19 12H5'/>","chevron-right":"<path d='m9 18 6-6-6-6'/>","search-x":"<path d='m13.5 8.5-5 5'/><path d='m8.5 8.5 5 5'/><circle cx='11' cy='11' r='8'/><path d='m21 21-4.3-4.3'/>","save":"<path d='M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z'/><path d='M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7'/><path d='M7 3v4a1 1 0 0 0 1 1h7'/>","folder-search":"<path d='M10.7 20H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H20a2 2 0 0 1 2 2v4.1'/><path d='m21 21-1.9-1.9'/><circle cx='17' cy='17' r='3'/>","ellipsis-vertical":"<circle cx='12' cy='12' r='1'/><circle cx='12' cy='5' r='1'/><circle cx='12' cy='19' r='1'/>","layout":"<rect width='18' height='18' x='3' y='3' rx='2'/><path d='M3 9h18'/><path d='M9 21V9'/>","list":"<path d='M3 5h.01'/><path d='M3 12h.01'/><path d='M3 19h.01'/><path d='M8 5h13'/><path d='M8 12h13'/><path d='M8 19h13'/>","layout-grid":"<rect width='7' height='7' x='3' y='3' rx='1'/><rect width='7' height='7' x='14' y='3' rx='1'/><rect width='7' height='7' x='14' y='14' rx='1'/><rect width='7' height='7' x='3' y='14' rx='1'/>","plus":"<path d='M5 12h14'/><path d='M12 5v14'/>","x":"<path d='M18 6 6 18'/><path d='m6 6 12 12'/>","edit":"<path d='M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7'/><path d='M18.375 2.625a1 1 0 0 1 3 3l-9.013 9.014a2 2 0 0 1-.853.505l-2.873.84a.5.5 0 0 1-.62-.62l.84-2.873a2 2 0 0 1 .506-.852z'/>","pencil":"<path d='M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z'/><path d='m15 5 4 4'/>","locate":"<line x1='2' x2='5' y1='12' y2='12'/><line x1='19' x2='22' y1='12' y2='12'/><line x1='12' x2='12' y1='2' y2='5'/><line x1='12' x2='12' y1='19' y2='22'/><circle cx='12' cy='12' r='7'/>","zoom-out":"<circle cx='11' cy='11' r='8'/><line x1='21' x2='16.65' y1='21' y2='16.65'/><line x1='8' x2='14' y1='11' y2='11'/>","zoom-in":"<circle cx='11' cy='11' r='8'/><line x1='21' x2='16.65' y1='21' y2='16.65'/><line x1='11' x2='11' y1='8' y2='14'/><line x1='8' x2='14' y1='11' y2='11'/>","lock":"<rect width='18' height='11' x='3' y='11' rx='2' ry='2'/><path d='M7 11V7a5 5 0 0 1 10 0v4'/>","toggle-right":"<circle cx='15' cy='12' r='3'/><rect width='20' height='14' x='2' y='5' rx='7'/>","toggle-left":"<circle cx='9' cy='12' r='3'/><rect width='20' height='14' x='2' y='5' rx='7'/>","fingerprint":"<path d='M12 10a2 2 0 0 0-2 2c0 1.02-.1 2.51-.26 4'/><path d='M14 13.12c0 2.38 0 6.38-1 8.88'/><path d='M17.29 21.02c.12-.6.43-2.3.5-3.02'/><path d='M2 12a10 10 0 0 1 18-6'/><path d='M2 16h.01'/><path d='M21.8 16c.2-2 .131-5.354 0-6'/><path d='M5 19.5C5.5 18 6 15 6 12a6 6 0 0 1 .34-2'/><path d='M8.65 22c.21-.66.45-1.32.57-2'/><path d='M9 6.8a6 6 0 0 1 9 5.2v2'/>","unlock":"<rect width='18' height='11' x='3' y='11' rx='2' ry='2'/><path d='M7 11V7a5 5 0 0 1 9.9-1'/>","file-plus":"<path d='M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z'/><path d='M14 2v5a1 1 0 0 0 1 1h5'/><path d='M9 15h6'/><path d='M12 18v-6'/>","list-plus":"<path d='M16 5H3'/><path d='M11 12H3'/><path d='M16 19H3'/><path d='M18 9v6'/><path d='M21 12h-6'/>","sheet":"<rect width='18' height='18' x='3' y='3' rx='2' ry='2'/><line x1='3' x2='21' y1='9' y2='9'/><line x1='3' x2='21' y1='15' y2='15'/><line x1='9' x2='9' y1='9' y2='21'/><line x1='15' x2='15' y1='9' y2='21'/>","signal":"<path d='M2 20h.01'/><path d='M7 20v-4'/><path d='M12 20v-8'/><path d='M17 20V8'/><path d='M22 4v16'/>","wifi":"<path d='M12 20h.01'/><path d='M2 8.82a15 15 0 0 1 20 0'/><path d='M5 12.859a10 10 0 0 1 14 0'/><path d='M8.5 16.429a5 5 0 0 1 7 0'/>","battery-full":"<path d='M10 10v4'/><path d='M14 10v4'/><path d='M22 14v-4'/><path d='M6 10v4'/><rect x='2' y='6' width='16' height='12' rx='2'/>","chevron-left":"<path d='m15 18-6-6 6-6'/>","chevron-down":"<path d='m6 9 6 6 6-6'/>","section":"<path d='M16 5a4 3 0 0 0-8 0c0 4 8 3 8 7a4 3 0 0 1-8 0'/><path d='M8 19a4 3 0 0 0 8 0c0-4-8-3-8-7a4 3 0 0 1 8 0'/>","radius":"<path d='M20.34 17.52a10 10 0 1 0-2.82 2.82'/><circle cx='19' cy='19' r='2'/><path d='m13.41 13.41 4.18 4.18'/><circle cx='12' cy='12' r='2'/>"};const i=n=>glyphs[n]?'<svg width="20" height="20" viewBox="0 0 24 24" class="lucide" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+glyphs[n]+'</svg>':'<i data-lucide="'+n+'" aria-hidden="true"></i>', b=(act,html,c='',label='')=>'<button type="button" class="'+c+'" data-act="'+act+'" '+(label?'aria-label="'+label+'"':'')+'>'+html+'</button>',ic=(a,n,l)=>b(a,i(n),'icon',l),gap='<span class="grow"></span>'
+const seed=[
+[0,'Bedroom','Room','bed'],[0,'Home office','Room','office'],[0,'Living room','Room','sofa'],[0,'Bank locker','Locker','safe'],
+[1,'Brown Wardrobe','Wardrobe','wood','Beside the window'],[1,'White Wardrobe','Wardrobe','white'],[1,'Guest Wardrobe','Wardrobe','guest'],
+[5,'Upper Left Shelf','Shelf','shelf'],[8,'Blue File','File','file','Meera’s school records'],
+[9,'Meera’s 10th Marksheet',0,'','Original, CBSE, 2012'],[9,'12th Marksheet',0],[9,'School leaving certificate',0],
+[2,'Desk drawer','Drawer'],[13,'Passport',0,'','Meera’s original'],[4,'Passport',0,'','Dhruv’s original'],[3,'Storage box','Box'],[2,'Tax records','File'],[17,'Form 16',0],[4,'Property deed',0],[3,'TV warranty',0],[1,'AC warranty',0,'','On the bedside table']]
+let db,screen,id,mode,modal,form,q,history,grid,highlight,lock,first,photo,permission,zoom,idx,scroll,serial
+const style={height:100,radius:16,trail:76}
+const kids=k=>Object.values(db).filter(r=>r.parent===k),path=k=>db[k]?[...path(db[k].parent),db[k]]:[],loc=k=>path(k).map(r=>esc(r.name)).join(' → ')||'Home',count=(n,s)=>n+' '+s+(n===1?'':'s'),counts=k=>{let a=kids(k),f=a.filter(r=>r.icon).length;return count(f,'folder')+' · '+count(a.length-f,'document')}
+function art(r,c=''){
+let a=r.pic
+if(!a)return '<span class="art '+c+'">'+i(icons[r.icon]||'file-text')+'</span>'
+const box=(x,y,w,h,f='#f9f6eb',rad=2)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+f+'" rx="'+rad+'"/>',line=d=>'<path d="'+d+'" fill="none"/>'
+let wood='#c59c78',dark='#6c867f',mint='#bcd5c9',cream='#fbf8ed',blue='#769cc4'
+let s=box(-20,-10,220,150,a==='office'?'#e4ebe5':'#eeeae0')+box(-20,92,220,55,'#dcd5c7')+line('M0 115h180M21 92l-25 40M148 92l28 40')
+let win=box(20,14,48,54,cream)+box(24,18,40,46,'#d4e7e9')+line('M44 18v46M24 41h40')
+let plant='<g transform="translate(136 70)">'+line('M13 14V-8M13 7L6 0M13 4L20 -5')+'<path fill="'+dark+'" d="M13 -3Q2 -26 14 -23Q23 -17 13 -3M8 3Q-10 1 -3 -10Q5 -11 8 3M17 0Q21 -19 30 -13Q32 -5 17 0"/>'+box(3,12,21,19,wood)+'</g>'
+if(a==='bed')s+=win+box(49,44,83,40,wood,6)+box(46,59,90,25,cream,6)+box(52,56,34,15,cream,5)+box(92,56,34,15,cream,5)+box(39,72,100,28,mint,6)+box(39,95,100,9,wood)+line('M45 104v6M133 104v6M39 81h100M48 82v14M130 82v14')+plant
+else if(a==='office')s+=box(110,17,44,6,wood)+box(115,4,8,13,mint)+box(125,6,9,11,cream)+box(25,65,125,7,wood)+line('M31 72v33M144 72v33M90 48v17M77 62h26')+box(61,21,57,35,dark,4)+box(65,25,49,26,'#dae8e4')+box(116,72,29,26,wood)+line('M116 85h29M128 78h6M128 91h6')+box(50,63,42,25,mint,8)+box(48,87,46,6,dark)+line('M71 93v13M57 109l14 -4 16 4')+plant
+else if(a==='sofa')s+=box(58,10,46,29,cream)+line('M63 34l13 -13 10 7 5 -4 7 10')+box(29,51,101,40,mint,10)+box(33,73,95,24,dark,6)+box(22,66,16,33,mint,6)+box(123,66,16,33,mint,6)+box(42,60,23,17,cream,5)+line('M80 52v39M30 99v6M131 99v6')+plant
+else if(a==='safe')s+=box(41,12,98,94,dark,6)+box(48,19,84,79,'#ccd9d6',5)+box(103,48,20,19,cream)+'<circle cx="76" cy="58" r="16" fill="#f9f6eb"/>'+line('M76 46v24M65 58h22M108 54h10M108 60h10M54 106v5M127 106v5')
+else if(a==='shelf')s+=box(12,5,156,111,wood)+box(20,12,140,94,cream)+box(26,26,14,55,blue)+box(40,31,16,50,mint)+box(59,28,17,53,wood)+box(94,49,56,32,mint)+box(90,43,64,9,dark)+box(19,81,142,8,wood)+line('M30 34h6M30 40h6M111 59h19')
+else if(a==='file'||a==='paper')s+='<g transform="rotate(-9 90 60)">'+box(49,10,82,102,a==='file'?blue:cream)+box(66,29,50,25,cream)+line('M73 38h34M73 46h26M57 11v99')+(a==='paper'?line('M67 65h49M67 72h36M67 79h45M67 86h42'):'')+'</g>'
+else {let f=a==='white'?cream:a==='guest'?mint:wood;s+=win+box(69,8,77,98,f)+box(74,14,32,85,f)+box(108,14,32,85,f)+line('M100 51v13M114 51v13M74 106v5M140 106v5')}
+return '<span class="art '+c+'"><svg class="scene" viewBox="0 0 180 122" preserveAspectRatio="xMidYMid slice" stroke="#465954" stroke-width="1.55" stroke-linejoin="round" stroke-linecap="round" aria-label="'+esc(r.name)+' photo" role="img">'+s+'</svg></span>'
+}
+function reset(){
+db={};serial=0;seed.forEach(([parent,name,icon,pic='',note=''])=>db[++serial]={id:serial,parent,name,icon,pic,note})
+screen='home';id=0;modal='';mode='';form={};q='';history=[];grid=true;highlight=0;lock=first=zoom=false;permission='';photo=5;scroll=0
+}
+function go(s,k=0){history.push({screen,id,q,scroll:$('.view')?.scrollTop||0,highlight});screen=s;id=k;modal='';highlight=0;scroll=0;zoom=false}
+function back(){if(modal){modal='';return}let a=history.pop()||{screen:'home',id:0,q:'',highlight:0,scroll:0};({screen,id,q,highlight,scroll}=a);if(id&&!db[id]){screen='home';id=0;history=[]}}
+function edit(type,k=0){mode=type;form=k?{...db[k]}:{name:'',parent:id,icon:type==='folder'?'Folder':0,note:'',pic:''};go('form',k)}
+function jump(n){
+reset();idx=n
+if(n===1)grid=false
+if(n===7||n===18){db={};first=true}
+if(n>=2&&n<=6)go('folder',[1,5,8,9,16][n-2])
+if(n>=8&&n<=14){go('search');q=['','mark','pass','bicycle','10th','10th','10th'][n-8];if(n>=12)go('doc',10);if(n===13)go('photo',5);if(n===14){go('folder',9);highlight=10}}
+if(n>=15&&n<30){
+if(n!==18)go('folder',n===16||n===17?1:9)
+if(n===15)modal='add'
+else if(n===20||n===21){go('bulk');q='Birth certificate|Graduation certificate|School ID'.split('|').join(String.fromCharCode(10));if(n===21)modal='retry'}
+else if(n===23){go('doc',10);edit('doc',10)}
+else {edit(n===19?'doc':'folder',n>=22?9:0)
+if(n===17)modal='icons'
+if(n===18){form.name='Bedroom';modal='first'}
+if(n>=24)modal=['permission','denied','camera','preview','replace','remove'][n-24]}
+}
+if(n===30){go('folder',9);db[10].pic='paper';go('doc',10)}
+if(n>=31&&n<=33){go('folder',n===33?16:9);if(n===31)go('doc',10);modal=n===32?'blocked':'delete'}
+if(n>=34&&n<=36){go('settings');modal=['','enable','nolock'][n-34]}
+if(n>=37){lock=true;go('locked');if(n===38)modal='pin'}
+draw()
+}
+const top=(name,end='')=>'<div class="bar">'+ic('back','arrow-left','Back')+'<h2 class="grow">'+name+'</h2>'+end+'</div>'
+const empty=(icon,t,sub)=>'<div class="center"><span class="logo">'+i(icon)+'</span><h2>'+t+'</h2><p>'+sub+'</p></div>'
+const row=(act,icon,t,sub='',end=i('chevron-right'))=>b(act,i(icon)+'<span class="grow">'+t+(sub?'<small>'+sub+'</small>':'')+'</span>'+end,'entry')
+function record(r,tile=false,search=false){
+let sub=search?loc(r.parent):r.icon?counts(r.id):esc(r.note)
+if(search&&r.note.toLowerCase().includes(q.toLowerCase()))sub+='<br>'+esc(r.note)
+return b('open:'+r.id,art(r,tile?'':'thumb')+'<span class="grow"><strong>'+esc(r.name)+'</strong>'+(sub?'<small>'+sub+'</small>':'')+'</span>'+(tile?'':i('chevron-right')),tile?'tile':'entry'+(highlight===r.id?' active':''))
+}
+function results(){
+let key=q.trim().toLowerCase()
+if(!key)return empty('search','Search everywhere','Find a folder or document by name, description or notes.')+'<h3>Try a search</h3>'+['10th','Passport','Wardrobe'].map(t=>row('query:'+t,'search',t)).join('')
+let score=r=>!r.icon&&r.name.toLowerCase()===key?0:r.name.toLowerCase().includes(key)?1:2
+let list=Object.values(db).filter(r=>score(r)<2||r.note.toLowerCase().includes(key)).sort((a,b)=>score(a)-score(b))
+return list.length?'<h3>'+count(list.length,'result')+'</h3>'+list.map(r=>record(r,false,true)).join(''):empty('search-x','No matches','Try another word or check the spelling.')+b('clear','Clear search','primary wide')+b('home','Browse folders','link wide')
+}
+function lines(){return q.split(String.fromCharCode(10)).map(v=>v.trim()).filter(Boolean)}
+function saveBtn(){return b('save',screen==='bulk'?'Save '+count(lines().length,'document'):form.id?'Save changes':'Save '+(form.icon?'folder':'document'),'primary wide')}
+function draw(){
+const r=db[id],name=esc(r?.name),folder=screen==='folder',home=screen==='home',doc=screen==='doc',f=screen==='form',bulk=screen==='bulk'
+let body='',foot='',title='',panel='',sheet=false
+const heading=(s,sub='')=>'<h2>'+s+'</h2>'+(sub?'<p>'+sub+'</p>':''),main=(a,t)=>b(a,t,'primary'),cancel=b('dismiss','Cancel','wide link')
+let state=home?(first?'First launch':grid?'Home grid':'Home list'):folder?({1:'Bedroom',5:'Wardrobe',8:'Shelf',9:'File contents'}[id]||(!kids(id).length?'Empty folder':'Folder')):doc?r.pic?'Document photo':'Location trail':screen==='photo'?'Photo viewer':screen==='search'?!q?'Search':q.toLowerCase().startsWith('pass')?'Same name':results().includes('No matches')?'No results':'Matching papers':bulk?'Bulk entry':f?form.id?form.icon?'Edit folder':'Edit document':form.icon?'New folder':'Add document':screen==='locked'?'Locked app':'Settings'
+if(highlight)state='Located paper'
+if(home||folder){
+let all=kids(id),dirs=all.filter(a=>a.icon),docs=all.filter(a=>!a.icon)
+body=home?'<div class="bar"><div class="brand"><span class="logo">'+i('folder-search')+'</span>FolderFind</div>'+gap+ic('settings','settings','Settings')+'</div>'+b('search',i('search')+'Search folders & documents','search'):top(name,ic('search','search','Search')+ic('more','ellipsis-vertical','Folder options'))+'<div class="crumb">'+b('home','Home')+path(id).slice(0,-1).map(a=>' / '+b('open:'+a.id,esc(a.name))).join('')+' / '+name+'</div>'+(r.pic?b('photo:'+id,art(r),'hero','Enlarge photo'):'')+(r.note?'<p>'+esc(r.note)+'</p>':'')
+if(!all.length)body+=empty('folder-plus',home?'Where do you keep your papers?':'This folder is empty',home?'Start with a room, a wardrobe or just one file. You can add photos later.':'Add a subfolder or list the papers you keep here.')
+if(dirs.length)body+='<div class="row"><h3>'+(home?'My folders':'Folders')+'</h3>'+gap+ic('layout',grid?'list':'layout-grid',grid?'List view':'Grid view')+'</div><div class="'+(grid?'cards':'')+'">'+dirs.map(a=>record(a,grid)).join('')+'</div>'
+if(docs.length)body+='<h3>Documents ('+docs.length+')</h3>'+docs.map(a=>record(a)).join('')
+foot=b(home?'new':'add',i('plus')+(home?'Add folder':'Add'),'fab')
+}
+if(screen==='search')body='<div class="bar">'+ic('back','arrow-left','Back')+'<input class="grow" aria-label="Search" placeholder="Search everywhere" data-input="q" value="'+esc(q)+'">'+ic('clear','x','Clear search')+'</div><div class="results" aria-live="polite">'+results()+'</div>'
+if(doc)body=top('Document',ic('edit','pencil','Edit document')+ic('delete','trash-2','Delete document'))+(r.pic?b('photo:'+id,art(r),'hero','View document photo'):'')+heading(name,esc(r.note))+'<h3>Where to find it</h3>'+path(r.parent).map(a=>'<div class="trail">'+b((a.pic?'photo:':'open:')+a.id,art(a,'thumb'),'','View '+esc(a.name))+b('open:'+a.id,'<span class="grow">'+esc(a.name)+'</span>'+i('chevron-right'),'grow')+'</div>').join('')+b('locate','View folder contents','outline wide')
+if(screen==='photo')body=top(name,ic('zoom',zoom?'zoom-out':'zoom-in','Zoom'))+'<div class="lens '+(zoom?'zoom':'')+'">'+b('zoom',art(r),'wide','Zoom photo')+'</div><p>'+loc(id)+'</p>'+b('open:'+id,r.icon?'Open folder':'View document','outline wide')
+if(f||bulk){
+body=top(bulk?'Add multiple documents':(form.id?'Edit ':form.icon?'New ':'Add ')+(form.icon?'folder':'document'))+'<div class="note"><small>Saving in</small>'+loc(bulk?history.at(-1).id:form.parent)+'</div>'
+if(bulk)body+='<label for="ffbatch">Document names</label><textarea class="field" id="ffbatch" data-input="q" rows="8" placeholder="One name per line">'+esc(q)+'</textarea><small>One name per line. Add notes and photos later.</small>'
+else body+='<label for="ffname">'+(form.icon?'Folder':'Document')+' name *</label><input id="ffname" class="field" data-input="name" value="'+esc(form.name)+'" placeholder="'+(form.icon?'e.g. Brown Wardrobe':'e.g. Birth certificate')+'"><label for="ffnote">'+(form.icon?'Description':'Notes')+' (optional)</label><textarea class="field" rows="2" data-input="note" id="ffnote">'+esc(form.note)+'</textarea>'+(form.icon?row('icons',icons[form.icon],'Folder icon',form.icon):'')+(form.pic?b('replace',art(form,'thumb')+'Change photo'+gap+i('chevron-right'),'entry'):row('capture','camera','Add photo (optional)'))+'<small>'+(form.icon?'Include a landmark or a file label to help you recognize it.':'A photo may reveal personal details. A name alone is enough.')+'</small>'
+foot=saveBtn()
+}
+if(screen==='settings')body=top('Settings')+'<h3>Privacy</h3>'+row('toggle','lock','App lock',lock?'On · Authenticate when reopening':'Off · Use your device screen lock',i(lock?'toggle-right':'toggle-left'))+(lock?row('lock','fingerprint','Lock now'):'')+row('access','camera','Camera permission',permission||'Ask when needed')+'<h3>Storage</h3><div class="note">'+heading('Only on this phone','Your records and photos are encrypted. Photos stay out of your gallery. Losing this phone or uninstalling FolderFind will erase your records. There is no backup in this pilot.')+'</div>'
+if(screen==='locked')body=empty('lock','FolderFind is locked','Verify your identity to see your folders and documents.')+b('unlock',i('fingerprint')+'Use fingerprint','primary wide')+b('pin','Use device PIN','link wide')
+const panels={
+add:['Add menu','Add to '+name,row('new','folder-plus','New folder')+row('document','file-plus','Add document')+row('batch','list-plus','Add multiple documents')+cancel,true],
+more:['Folder options',name,row('edit','pencil','Edit folder')+row('delete','trash-2','Delete folder')+cancel,true],
+icons:['Choose icon','Choose an icon','<div class="pick">'+Object.entries(icons).map(([k,v])=>b('icon:'+k,i(v)+k,k===form.icon?'active':'')).join('')+'</div>'+cancel,true],
+first:['First save','Only on this phone','<p>Your index and photos are stored locally. Losing your phone or uninstalling FolderFind can erase everything you save.</p>'+main('confirm','Save on this phone')+cancel],
+retry:['Retry batch','Couldn’t save documents','<p>No documents were added. Your list is still here.</p>'+main('confirm','Retry')+b('dismiss','Review names','link wide')],
+permission:['Camera access','Allow camera access?','<p>FolderFind uses your camera to photograph folders and documents.</p>'+main('camera','While using the app')+b('deny','Don’t allow','link wide')],
+denied:['Access denied','Camera access is off','<p>You can save without a photo or allow camera access in Android settings.</p>'+main('dismiss','Continue without camera')+b('access','Open settings','link wide')],
+access:['Android settings','Camera permission','<p>Android settings for FolderFind</p>'+main('allow','Allow while using the app')+b('disallow','Don’t allow','link wide')+cancel],
+replace:['Replace photo','FolderFind photo',row('capture','camera','Replace photo')+row('remove','trash-2','Remove photo')+cancel,true],
+remove:['Remove photo','Remove this photo?','<p>The name and other details will stay. Save your changes to finish.</p>'+b('unphoto','Remove photo','wide danger')+cancel],
+blocked:['Folder in use','Folder isn’t empty','<p>'+name+' contains '+counts(id)+'. Only empty folders can be deleted.</p>'+main('dismiss','View contents')],
+delete:[r?.icon?'Delete empty folder':'Delete paper','Delete '+name+'?','<p>'+loc(id)+'</p><p>This also deletes any attached photo. You can’t undo this.</p>'+b('erase','Delete','wide danger')+cancel],
+enable:['Enable lock','Enable app lock?','<p>Use your fingerprint or device PIN whenever you reopen FolderFind.</p>'+main('enabled','Enable app lock')+cancel],
+nolock:['Screen lock needed','Set a screen lock first','<p>Anyone with this phone could open your folders. Set up a device screen lock to use app lock.</p>'+main('security','Open Android settings')+cancel],
+security:['Android settings','Android screen lock','<p>Simulated device setup</p>'+main('setup','Set up screen lock')+cancel],
+pin:['Device credential','Use device PIN','<p>Android verifies your PIN. This preview skips PIN entry.</p>'+main('unlock','Simulate successful unlock')+cancel]
+}
+if(['camera','preview'].includes(modal)){let pre=modal==='preview';panels[modal]=[pre?'Preview':'Camera',pre?'Review photo':'Camera preview','<div class="hero">'+art({name:'Sample',pic:form.icon?(form.pic||'wood'):'paper'})+'</div><small>Simulated camera</small>'+main(pre?'use':'snap',pre?'Use photo':'Take photo')+(pre?b('camera','Retake','link wide'):'')+cancel]}
+if(modal){let [t,h,content,s]=panels[modal];state=t;panel='<div class="overlay '+(s?'sheet':'')+'"><div class="panel" role="dialog" aria-modal="true">'+heading(h)+content+'</div></div>'}
+phone.innerHTML='<div class="status">9:41'+gap+i('signal')+i('wifi')+i('battery-full')+'</div><div class="view" '+(modal?'inert':'')+'>'+body+'</div>'+(foot?'<div class="bottom" '+(modal?'inert':'')+'>'+foot+'</div>':'')+'<div class="gesture"></div>'+panel
+if(pages.includes(state))idx=pages.indexOf(state)
+nav();valid();skin()
+$('.view').scrollTop=scroll
+if(highlight){let el=$('.view .active');if(el)$('.view').scrollTop=Math.max(0,el.offsetTop-330)}
+}
+function nav(){
+let num=n=>String(n+1).padStart(2,'0'),prev=ic('prev','chevron-left','Previous screen'),next=ic('next','chevron-right','Next screen')
+$('aside').innerHTML='<div class="meta">FolderFind<small>Android wireframes · v0.4</small></div>'+groups.map(([g,icon,...ls])=>{let open=ls.includes(pages[idx]);return b('jump:'+pages.indexOf(ls[0]),i(icon)+g+gap+i(open?'chevron-down':'chevron-right'),'section')+(open?ls.map(t=>{let j=pages.indexOf(t);return b('jump:'+j,'<span class="idx">'+num(j)+'</span>'+t,j===idx?'active':'')}).join(''):'')}).join('')+gap+'<div class="row">'+prev+gap+num(idx)+' / '+pages.length+gap+next+'</div>'
+$('.compact').innerHTML=prev+'<select aria-label="Preview screen">'+groups.map(([g,icon,...ls])=>'<optgroup label="'+g+'">'+ls.map(t=>'<option '+(t===pages[idx]?'selected':'')+' value="'+pages.indexOf(t)+'">'+num(pages.indexOf(t))+' '+t+'</option>').join('')+'</optgroup>').join('')+'</select>'+next
+if(globalThis.lucide)lucide.createIcons({attrs:{width:20,height:20}})
+}
+function skin(){root.querySelectorAll('.tile').forEach(el=>{el.style.borderRadius=style.radius+'px';el.querySelector('.art').style.height=(screen==='folder'&&kids(id).some(r=>!r.icon)?style.height*0.63:style.height)+'px'});root.querySelectorAll('.trail .thumb').forEach(el=>el.style.width=style.trail+'px')}
+function valid(){let save=$('[data-act=save]');if(save){if(screen==='bulk')save.textContent='Save '+count(lines().length,'document');save.disabled=screen==='bulk'?!lines().length:!form.name.trim()}}
+function commit(){
+first=false
+if(screen==='bulk'){let parent=history.at(-1).id;for(let name of lines())db[++serial]={parent,name,id:serial,icon:0,pic:'',note:''}}
+else{let k=form.id||++serial;db[k]={...form,name:form.name.trim(),id:k}}
+modal='';back()
+}
+function remember(){}
+root.onchange=e=>{if(e.target.tagName==='SELECT'){jump(+e.target.value);remember()}}
+root.oninput=e=>{let key=e.target.dataset.input;if(!key)return;if(key==='q'){q=e.target.value;if(screen==='search'){$('.results').innerHTML=results();idx=!q?8:q.toLowerCase().startsWith('pass')?10:$('.results').querySelector('.center')?11:9;nav();remember()}}else form[key]=e.target.value;valid()}
+root.onclick=e=>{
+const button=e.target.closest('[data-act]');if(!button)return
+let [a,v]=button.dataset.act.split(':'),k=+v
+scroll=$('.view').scrollTop
+if(['jump','prev','next'].includes(a)){jump(a==='jump'?k:(idx+(a==='prev'?-1:1)+pages.length)%pages.length);remember();return}
+switch(a){
+case 'back':back();break
+case 'home':case 'unlock':history=[];screen='home';modal='';id=highlight=scroll=0;break
+case 'search':go('search');q='';break
+case 'query':case 'clear':q=v||'';break
+case 'settings':go('settings');break
+case 'lock':go('locked');break
+case 'open':go(db[k].icon?'folder':'doc',k);break
+case 'photo':go('photo',k);break
+case 'zoom':zoom=!zoom;break
+case 'layout':grid=!grid;break
+case 'locate':{let old=id;go('folder',db[id].parent);highlight=old;break}
+case 'new':edit('folder');break
+case 'document':edit('doc');break
+case 'edit':edit(db[id].icon?'folder':'doc',id);break
+case 'batch':go('bulk');q='';break
+case 'icon':form.icon=v;modal='';break
+case 'save':if(first)modal='first';else commit();break
+case 'confirm':commit();break
+case 'delete':modal=kids(id).length?'blocked':'delete';break
+case 'erase':{let p=db[id].parent;delete db[id];history=[];go(p?'folder':'home',p);history=[];break}
+case 'capture':modal=permission==='Allowed'?'camera':permission==='Denied'?'denied':'permission';break
+case 'camera':permission='Allowed';modal='camera';break
+case 'deny':permission='Denied';modal='denied';break
+case 'allow':case 'disallow':permission=a==='allow'?'Allowed':'Denied';modal='';break
+case 'snap':modal='preview';break
+case 'use':form.pic=form.icon?(form.pic||'wood'):'paper';modal='';break
+case 'unphoto':form.pic='';modal='';break
+case 'toggle':if(lock)lock=false;else modal='enable';break
+case 'enabled':lock=true;modal='';break
+case 'setup':modal='enable';break
+case 'dismiss':modal='';break
+default:modal=a
+}
+draw();remember()
+if(a==='search'||a==='clear')$('[data-input=q]').focus()
+}
+root.onkeydown=e=>{if(e.key==='Escape'&&(history.length||modal)){back();draw()}}
+function load(s){let n=s?.privateContent?.idx;jump(Number.isInteger(n)&&pages[n]?n:2)}
+jump(2)
+})()
+</script>
+</body></html>

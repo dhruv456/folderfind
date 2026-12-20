@@ -1,0 +1,12 @@
+# Local Word drafts
+/FolderFind-PRD-v*.docx
+~$*.docx
+
+# Local settings and signing material
+.env
+.env.*
+!.env.example
+android/local.properties
+android/key.properties
+*.jks
+*.keystore
