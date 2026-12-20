@@ -6,6 +6,7 @@ import 'package:drift/native.dart';
 import 'package:flutter/services.dart' show MethodChannel;
 
 import 'catalog.dart';
+import 'photos.dart';
 
 class _Database extends GeneratedDatabase {
   _Database(super.executor);
@@ -46,17 +47,33 @@ class _Database extends GeneratedDatabase {
 }
 
 class EncryptedRepository implements CatalogRepository {
-  EncryptedRepository._(this._db, this._catalog);
+  EncryptedRepository._(this._db, this._catalog, this._photos);
+  final PhotoStore _photos;
+
+  static Set<String> _references(Catalog catalog) => catalog.records.values
+      .map((entry) => entry.picture)
+      .whereType<String>()
+      .where(isPhoto)
+      .toSet();
+
   final _Database _db;
   Catalog _catalog;
 
   static Future<EncryptedRepository> onDevice() async {
     const channel = MethodChannel('folderfind/storage');
     final config = await channel.invokeMapMethod<String, Object>('open');
-    return open(File(config!['path'] as String), config['key'] as Uint8List);
+    return open(
+      File(config!['path'] as String),
+      config['key'] as Uint8List,
+      photos: const PhotoStore(),
+    );
   }
 
-  static Future<EncryptedRepository> open(File file, Uint8List key) async {
+  static Future<EncryptedRepository> open(
+    File file,
+    Uint8List key, {
+    required PhotoStore photos,
+  }) async {
     if (key.length != 32) throw StateError('Invalid storage key');
     final secret = base64Encode(key);
     final db = _Database(
@@ -91,7 +108,13 @@ class EncryptedRepository implements CatalogRepository {
           );
         }),
       );
-      return EncryptedRepository._(db, catalog);
+      // Never sweep files against an empty fallback after a failed unlock.
+      try {
+        await photos.prune(_references(catalog));
+      } on Exception {
+        // A media failure must not prevent name-only access.
+      }
+      return EncryptedRepository._(db, catalog, photos);
     } catch (_) {
       await db.close();
       rethrow;
@@ -104,6 +127,11 @@ class EncryptedRepository implements CatalogRepository {
   @override
   Future<void> write(Catalog next) async {
     final previous = _catalog.records;
+    final before = _references(_catalog);
+    final after = _references(next);
+    for (final reference in after.difference(before)) {
+      await _photos.verify(reference);
+    }
     await _db.transaction(() async {
       for (final e in next.records.values) {
         if (identical(e, previous[e.id])) continue;
@@ -123,6 +151,9 @@ class EncryptedRepository implements CatalogRepository {
       }
     });
     _catalog = next;
+    for (final reference in before.difference(after)) {
+      await _photos.discard(reference);
+    }
   }
 
   Future<void> close() => _db.close();

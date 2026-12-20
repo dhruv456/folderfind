@@ -1,7 +1,7 @@
 name: folderfind
 description: Find original paper documents through a visual storage trail.
 publish_to: none
-version: 0.2.0+2
+version: 0.3.0+5
 environment:
   sdk: ^3.14.0
 dependencies:

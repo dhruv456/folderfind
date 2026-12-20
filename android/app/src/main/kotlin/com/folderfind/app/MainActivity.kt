@@ -1,8 +1,13 @@
 package com.folderfind.app
 
+import android.Manifest
+import android.content.Intent
+import android.content.pm.PackageManager
+import android.provider.Settings
 import android.security.keystore.KeyGenParameterSpec
 import android.security.keystore.KeyProperties
 import android.util.AtomicFile
+import androidx.core.net.toUri
 import io.flutter.embedding.android.FlutterActivity
 import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugin.common.MethodChannel
@@ -15,9 +20,82 @@ import javax.crypto.SecretKey
 import javax.crypto.spec.GCMParameterSpec
 
 class MainActivity : FlutterActivity() {
+    private var pendingCapture: MethodChannel.Result? = null
+    private val captureRequest = 4201
+
+    @Deprecated("FlutterActivity uses the legacy result callback")
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        if (requestCode != captureRequest) {
+            super.onActivityResult(requestCode, resultCode, data)
+            return
+        }
+        val result = pendingCapture ?: return
+        pendingCapture = null
+        when (resultCode) {
+            RESULT_OK -> result.success(data?.getStringExtra("reference"))
+            CameraActivity.DENIED -> result.error("denied", "Camera access is off.", null)
+            CameraActivity.FAILED -> result.error("failed", "Photo unavailable.", null)
+            else -> result.success(null)
+        }
+    }
+
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
         val messenger = flutterEngine.dartExecutor.binaryMessenger
+        MethodChannel(messenger, "folderfind/camera").setMethodCallHandler { call, result ->
+            try {
+                when (call.method) {
+                    "allowed" -> result.success(
+                        checkSelfPermission(Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED
+                    )
+                    "settings" -> {
+                        startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, "package:$packageName".toUri()))
+                        result.success(null)
+                    }
+                    "capture" -> {
+                        if (pendingCapture != null) {
+                            result.error("busy", "Camera already open.", null)
+                        } else {
+                            pendingCapture = result
+                            startActivityForResult(Intent(this, CameraActivity::class.java), captureRequest)
+                        }
+                    }
+                    else -> result.notImplemented()
+                }
+            } catch (_: Exception) {
+                if (call.method == "capture") pendingCapture = null
+                result.error("unavailable", "Camera unavailable.", null)
+            }
+        }
+
+        val photos = photoFiles()
+        MethodChannel(messenger, "folderfind/photos", io.flutter.plugin.common.StandardMethodCodec.INSTANCE,
+            messenger.makeBackgroundTaskQueue()).setMethodCallHandler { call, result ->
+            try {
+                when (call.method) {
+                    "read" -> result.success(photos.read(
+                        call.argument<String>("reference")!!, call.argument<Boolean>("thumbnail")!!
+                    ))
+                    "verify" -> {
+                        val reference = call.arguments as String
+                        photos.read(reference, false)
+                        photos.read(reference, true)
+                        result.success(null)
+                    }
+                    "delete" -> {
+                        photos.delete(call.arguments as String)
+                        result.success(null)
+                    }
+                    "prune" -> {
+                        photos.prune((call.arguments as List<*>).filterIsInstance<String>().toSet())
+                        result.success(null)
+                    }
+                    else -> result.notImplemented()
+                }
+            } catch (_: Exception) {
+                result.error("photo_unavailable", "Photo unavailable.", null)
+            }
+        }
         MethodChannel(messenger, "folderfind/storage", io.flutter.plugin.common.StandardMethodCodec.INSTANCE, messenger.makeBackgroundTaskQueue())
             .setMethodCallHandler { call, result ->
                 if (call.method != "open") {
@@ -26,6 +104,9 @@ class MainActivity : FlutterActivity() {
                 }
                 try {
                     val db = File(noBackupFilesDir, "catalog.db")
+                    // A missing catalog must never turn startup cleanup into a
+                    // sweep of previously saved household photos.
+                    if (db.length() == 0L) check(!photos.hasFiles())
                     val key = CatalogKey.load(db)
                     result.success(mapOf("path" to db.path, "key" to key))
                 } catch (_: Exception) {

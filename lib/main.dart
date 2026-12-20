@@ -12,16 +12,18 @@ import 'ui/widgets.dart';
 void main() => runApp(const StorageGate());
 
 class StorageGate extends StatefulWidget {
-  const StorageGate({super.key});
+  const StorageGate({super.key, this.open = EncryptedRepository.onDevice});
+  final Future<CatalogRepository> Function() open;
   @override
   State<StorageGate> createState() => _StorageGateState();
 }
 
 class _StorageGateState extends State<StorageGate> {
-  late Future<EncryptedRepository> opening = EncryptedRepository.onDevice();
+  late Future<CatalogRepository> opening = widget.open();
 
   @override
-  Widget build(BuildContext context) => FutureBuilder<EncryptedRepository>(
+  Widget build(BuildContext context) => FutureBuilder<CatalogRepository>(
+    key: ObjectKey(opening),
     future: opening,
     builder: (context, snapshot) {
       if (snapshot.hasData) {
@@ -35,6 +37,7 @@ class _StorageGateState extends State<StorageGate> {
       return MaterialApp(
         debugShowCheckedModeBanner: false,
         home: Scaffold(
+          backgroundColor: snapshot.hasError ? paper : teal,
           body: Center(
             child: snapshot.hasError
                 ? Column(
@@ -46,14 +49,38 @@ class _StorageGateState extends State<StorageGate> {
                         icon: Icons.lock_outline,
                       ),
                       FilledButton(
-                        onPressed: () => setState(
-                          () => opening = EncryptedRepository.onDevice(),
-                        ),
+                        onPressed: () {
+                          final retry = widget.open();
+                          setState(() {
+                            opening = retry;
+                          });
+                        },
                         child: const Text('Retry'),
                       ),
                     ],
                   )
-                : const CircularProgressIndicator(),
+                : const Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Text(
+                        'FolderFind',
+                        style: TextStyle(
+                          color: Colors.white,
+                          fontSize: 30,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                      SizedBox(height: 24),
+                      SizedBox.square(
+                        dimension: 24,
+                        child: CircularProgressIndicator(
+                          color: mint,
+                          strokeWidth: 3,
+                          semanticsLabel: 'Opening your catalog',
+                        ),
+                      ),
+                    ],
+                  ),
           ),
         ),
       );

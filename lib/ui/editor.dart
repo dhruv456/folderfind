@@ -1,8 +1,12 @@
+import 'dart:async';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../catalog/catalog.dart';
+import '../catalog/photos.dart';
+import 'photo_controls.dart';
 import 'widgets.dart';
 
 Future<void> confirmDelete(
@@ -63,6 +67,9 @@ class _EditorState extends ConsumerState<Editor> {
   late final String? parent;
   FolderIcon? icon;
   String? picture;
+  String? draft;
+  late final PhotoStore photos;
+  bool choosingImage = false;
   bool get folder => widget.type == 'folder';
   bool get batch => widget.type == 'batch';
   bool get editing => widget.id != null;
@@ -73,12 +80,14 @@ class _EditorState extends ConsumerState<Editor> {
     name = TextEditingController(text: old?.name);
     note = TextEditingController(text: old?.note);
     icon = folder ? old?.icon ?? FolderIcon.folder : null;
+    photos = ref.read(photoStoreProvider);
     picture = old?.picture;
     parent = old?.parent ?? widget.parent;
   }
 
   @override
   void dispose() {
+    if (!saving) unawaited(photos.discard(draft));
     name.dispose();
     note.dispose();
     super.dispose();
@@ -122,52 +131,38 @@ class _EditorState extends ConsumerState<Editor> {
     if (choice != null && mounted) setState(() => icon = choice);
   }
 
-  Future<void> choosePhoto() async {
-    final result = await showModalBottomSheet<String>(
-      context: context,
-      showDragHandle: true,
-      builder: (context) => SafeArea(
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.all(16),
-          child: Column(
-            children: [
-              const Heading('Preview with a sample photo'),
-              Wrap(
-                spacing: 8,
-                runSpacing: 8,
-                children: [
-                  for (final asset
-                      in folder
-                          ? ['bed', 'wood', 'shelf', 'file', 'office', 'safe']
-                          : ['paper'])
-                    InkWell(
-                      onTap: () => Navigator.pop(context, asset),
-                      child: Picture(
-                        Entry('sample', null, asset, picture: asset),
-                        width: 126,
-                        height: 88,
-                      ),
-                    ),
-                ],
-              ),
-              if (picture != null)
-                TextButton(
-                  onPressed: () => Navigator.pop(context, ''),
-                  child: const Text('Remove photo'),
-                ),
-            ],
-          ),
-        ),
-      ),
-    );
-    if (mounted && result != null) {
-      setState(() => picture = result.isEmpty ? null : result);
+  Future<void> chooseImage() async {
+    if (saving || choosingImage) return;
+    FocusScope.of(context).unfocus();
+    setState(() => choosingImage = true);
+    try {
+      final choice = await choosePicture(
+        context,
+        folder: folder,
+        current: picture,
+      );
+      if (!mounted || choice == null) return;
+      String? next = choice.asset;
+      if (choice.camera) {
+        next = await capturePhoto(context, ref.read(cameraProvider));
+        if (next == null) return;
+        if (!mounted) {
+          await photos.discard(next);
+          return;
+        }
+      }
+      // Only the repository can delete a previously committed photo.
+      unawaited(photos.discard(draft));
+      draft = isPhoto(next) ? next : null;
+      picture = next;
+    } finally {
+      if (mounted) setState(() => choosingImage = false);
     }
   }
 
   bool saving = false;
   Future<void> save() async {
-    if (saving) return;
+    if (saving || choosingImage) return;
     if (ref.read(catalogProvider).records.isEmpty) {
       final ok = await showDialog<bool>(
         context: context,
@@ -205,9 +200,13 @@ class _EditorState extends ConsumerState<Editor> {
           picture: picture,
         );
       }
+      draft = null;
       if (mounted) context.pop();
     } catch (_) {
-      if (!mounted) return;
+      if (!mounted) {
+        await photos.discard(draft);
+        return;
+      }
       setState(() => saving = false);
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
@@ -297,20 +296,24 @@ class _EditorState extends ConsumerState<Editor> {
                           ? const Icon(Icons.add_photo_alternate_outlined)
                           : Picture(
                               Entry(
-                                'sample',
+                                'preview',
                                 null,
                                 name.text,
+                                icon: icon,
                                 picture: picture,
                               ),
                               width: 58,
                             ),
                       title: Text(
                         picture == null
-                            ? 'Add sample photo (optional)'
-                            : 'Change photo',
+                            ? 'Add image (optional)'
+                            : 'Change image',
                       ),
                       trailing: const Icon(Icons.chevron_right),
-                      onTap: choosePhoto,
+                      subtitle: picture == null
+                          ? const Text('Choose an illustration or take a photo')
+                          : null,
+                      onTap: saving || choosingImage ? null : chooseImage,
                     ),
                     Text(
                       folder
@@ -327,7 +330,9 @@ class _EditorState extends ConsumerState<Editor> {
                 width: double.infinity,
                 height: 50,
                 child: FilledButton(
-                  onPressed: saving || name.text.trim().isEmpty ? null : save,
+                  onPressed: saving || choosingImage || name.text.trim().isEmpty
+                      ? null
+                      : save,
                   child: Text(
                     batch
                         ? 'Save ${count(documentNames(name.text).length, 'document')}'

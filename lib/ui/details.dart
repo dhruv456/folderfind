@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 
 import '../catalog/catalog.dart';
 import 'editor.dart';
+import 'photo_controls.dart';
 import 'widgets.dart';
 
 class SearchPage extends ConsumerStatefulWidget {
@@ -179,7 +180,7 @@ class SettingsPage extends StatelessWidget {
       children: const [
         Heading('Encrypted storage'),
         Text(
-          'Your catalog stays on this phone. Uninstalling FolderFind or clearing app data deletes it. There is no backup yet.',
+          'Your catalog, photos and thumbnails are encrypted on this phone. Uninstalling FolderFind or clearing app data deletes it. There is no backup yet.',
         ),
         Heading('Privacy'),
         ListTile(
@@ -187,11 +188,7 @@ class SettingsPage extends StatelessWidget {
           title: Text('App lock'),
           subtitle: Text('Unavailable in this preview'),
         ),
-        ListTile(
-          leading: Icon(Icons.camera_alt_outlined),
-          title: Text('Camera'),
-          subtitle: Text('Sample illustrations only. No camera access.'),
-        ),
+        CameraSetting(),
       ],
     ),
   );
