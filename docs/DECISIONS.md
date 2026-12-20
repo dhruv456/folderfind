@@ -39,3 +39,9 @@
 
 - **Implemented in 0.3.0+5.** The old night theme supplied a plain black window. Use a single teal launch background and the existing app icon in both device themes. Android 12+ receives explicit splash resources. Flutter shows a loading indicator until the encrypted catalog opens. There is no minimum splash duration and no change to key handling or storage.
 - **Performance check.** Use a locally signed ARM64 profile build to measure startup on the phone. Keep debug builds for development and tests. Record build mode alongside timing. A profile build is not a publishing decision.
+
+## App lock and privacy · 20 December 2026
+
+- **Owner approved for 0.4.0.** App lock starts off. Lock immediately when leaving or locking the phone. Hide recent-apps content in both modes and block capture while protected. Use Android biometrics or device PIN, pattern or password. Require verification to disable. No separate PIN. Without a device lock, warn and offer Android settings before enabling.
+- **Implemented engineering choices, initial Android 14 walkthrough passed.** A private, backup-excluded marker stores the opt-in. The authenticated session stays in memory. AndroidX Biometric and Android’s credential screen handle verification. Removing the phone credential after opting in requires setting one again and verifying. Catalog encryption and photo keys stay independent.
+- Android 13+ uses the recent-apps screenshot control. Earlier systems keep the secure window flag on in both modes to avoid snapshot timing gaps. Camera protection remains always on. Leaving protected capture cancels the unaccepted shot. Ordinary capture and permission prompts preserve the session. The native lock screen keeps Flutter routes and drafts alive while the process survives.

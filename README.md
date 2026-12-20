@@ -8,12 +8,22 @@ Start with [development status](docs/STATUS.md) for the current branch, tested b
 
 <img src="docs/preview/home.png" width="30%" alt="FolderFind home"> <img src="docs/preview/bedroom.png" width="30%" alt="Bedroom with three wardrobes and an AC warranty"> <img src="docs/preview/trail.png" width="30%" alt="Visual location trail">
 
-Version 0.3 starts with an empty catalog on first install. Folders and documents can each have one optional image, either a built-in illustration or a camera photo. Existing records and sample illustrations remain readable. The screenshots show the earlier in-memory preview. Its reset warning is obsolete. App lock is pending.
+Version 0.4 starts with an empty catalog on first install. Folders and documents can each have one optional image, either a built-in illustration or a camera photo. Existing records and sample illustrations remain readable. The screenshots show the earlier in-memory preview. Its reset warning is obsolete.
 
 **The only copy is on this phone.** Clearing app data or uninstalling FolderFind erases the catalog. This build has no export or recovery feature. Avoid sensitive records while testing the debug build.
 
 - [Product requirements v0.4](docs/PRD.md)
 - [Interactive wireframes](docs/wireframes.html) — open locally in a browser
+
+### App lock and privacy
+
+In **Settings → Privacy**, turn on **App lock** and confirm. It starts off. Without a device screen lock, you can continue using FolderFind or open Android settings to set one up. Return to FolderFind and enable app lock separately.
+
+With protection on, tap **Lock now** or leave the app to lock it. Reopen with biometrics or your phone’s PIN, pattern or password. Anyone who can authenticate on this phone can open FolderFind. Turning protection off also requires Android verification. If the device screen lock is removed while protection is on, set one up again and authenticate to regain access.
+
+Recent-apps previews are protected in either mode. Enabling app lock blocks screenshots and recording. On Android 12L and earlier, screenshot protection stays on even with app lock off to protect recent-apps previews. The camera always blocks capture.
+
+Normal camera and permission handoffs stay in the same session. Leaving during protected capture closes the camera and discards the unaccepted shot. Unlocking returns to the previous screen while Android keeps the app alive. Unsaved edits can be lost if the process ends. App lock controls access to the interface. Storage encryption is independent.
 
 ### Run
 
@@ -64,7 +74,7 @@ flutter test
 flutter build apk --debug
 ```
 
-These commands check formatting without changing files, analyze the code, run Flutter tests, run the Android file tests and lint checks in a Bash subshell, and build a debug APK. The file tests run on the desktop Java runtime. Verify Android Keystore, the camera and gallery exclusion on an authorized phone. For the tested 64-bit ARM phone build, use `flutter build apk --debug --target-platform android-arm64`. The output is `build/app/outputs/flutter-apk/app-debug.apk`. Use a compatible signing key for in-place updates. Never uninstall to resolve a signing conflict on a phone with real records.
+These commands check formatting without changing files, analyze the code, run Flutter tests, run the Android lock and file tests and lint checks in a Bash subshell, and build a debug APK. The file tests run on the desktop Java runtime. Verify Android Keystore, the camera and gallery exclusion on an authorized phone. For the tested 64-bit ARM phone build, use `flutter build apk --debug --target-platform android-arm64`. The output is `build/app/outputs/flutter-apk/app-debug.apk`. Use a compatible signing key for in-place updates. Never uninstall to resolve a signing conflict on a phone with real records.
 
 ### Code layout
 
@@ -75,3 +85,5 @@ These commands check formatting without changing files, analyze the code, run Fl
 - `assets/demo/` contains the storage illustrations from the approved wireframes.
 
 The Android application ID is provisionally `com.folderfind.app`. Confirm the identifier and configure production signing before publishing.
+
+For the offline ARM64 pilot APK, run `flutter build apk --release --no-pub --target-platform android-arm64` in Bash from the project root after resolving packages. This skips package resolution and builds `build/app/outputs/flutter-apk/app-release.apk` without installing. Release mode still uses the local debug signer. See the [phone checklist](docs/HANDOFF.md) before an authorized upgrade.

@@ -1,0 +1,11 @@
+<resources>
+    <string name="locked_title">FolderFind is locked</string>
+    <string name="locked_help">Verify your identity to see your folders and documents.</string>
+    <string name="lock_missing">Set a screen lock in Android settings, then come back to unlock FolderFind.</string>
+    <string name="open_security">Open Android settings</string>
+    <string name="unlock_title">Unlock FolderFind</string>
+    <string name="disable_title">Turn off FolderFind app lock</string>
+    <string name="use_biometric">Use biometrics</string>
+    <string name="use_credential">Use PIN, pattern or password</string>
+    <string name="retry_unlock">Couldn’t verify your identity. Try again or use your device screen lock.</string>
+</resources>

@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../catalog/catalog.dart';
 import 'editor.dart';
 import 'photo_controls.dart';
+import 'privacy_setting.dart';
 import 'widgets.dart';
 
 class SearchPage extends ConsumerStatefulWidget {
@@ -178,17 +179,13 @@ class SettingsPage extends StatelessWidget {
     body: ListView(
       padding: const EdgeInsets.all(16),
       children: const [
+        Heading('Privacy'),
+        PrivacySetting(),
+        CameraSetting(),
         Heading('Encrypted storage'),
         Text(
           'Your catalog, photos and thumbnails are encrypted on this phone. Uninstalling FolderFind or clearing app data deletes it. There is no backup yet.',
         ),
-        Heading('Privacy'),
-        ListTile(
-          leading: Icon(Icons.lock_outline),
-          title: Text('App lock'),
-          subtitle: Text('Unavailable in this preview'),
-        ),
-        CameraSetting(),
       ],
     ),
   );

@@ -43,10 +43,15 @@ import kotlin.math.roundToInt
 class CameraActivity : ComponentActivity() {
     companion object {
         const val DENIED = RESULT_FIRST_USER
+        const val INTERRUPTED = RESULT_FIRST_USER + 2
         const val FAILED = RESULT_FIRST_USER + 1
     }
 
+    private lateinit var screenOff: android.content.BroadcastReceiver
+    private var requestingPermission = false
+    private val protectedCapture by lazy { lockMarker().exists() }
     private val permission = registerForActivityResult(ActivityResultContracts.RequestPermission()) {
+        requestingPermission = false
         if (it) startCamera() else finishWith(DENIED)
     }
     private val worker = Executors.newSingleThreadExecutor()
@@ -70,10 +75,16 @@ class CameraActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         window.addFlags(WindowManager.LayoutParams.FLAG_SECURE)
+        screenOff = watchScreenOff { interruptCapture() }
+        if (protectedCapture && savedInstanceState != null) {
+            finishWith(INTERRUPTED)
+            return
+        }
         buildScreen()
         if (checkSelfPermission(Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED) {
             startCamera()
         } else if (savedInstanceState == null) {
+            requestingPermission = true
             permission.launch(Manifest.permission.CAMERA)
         } else {
             finishWith(RESULT_CANCELED)
@@ -242,7 +253,25 @@ class CameraActivity : ComponentActivity() {
         finish()
     }
 
+    private fun interruptCapture() {
+        if (protectedCapture && !isFinishing) {
+            window.decorView.visibility = View.INVISIBLE
+            finishWith(INTERRUPTED)
+        }
+    }
+
+    override fun onPause() {
+        if (!requestingPermission) interruptCapture()
+        super.onPause()
+    }
+
+    override fun onStop() {
+        interruptCapture()
+        super.onStop()
+    }
+
     override fun onDestroy() {
+        unregisterReceiver(screenOff)
         super.onDestroy()
         worker.shutdown()
     }

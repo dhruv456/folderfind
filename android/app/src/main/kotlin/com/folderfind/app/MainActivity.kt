@@ -8,7 +8,7 @@ import android.security.keystore.KeyGenParameterSpec
 import android.security.keystore.KeyProperties
 import android.util.AtomicFile
 import androidx.core.net.toUri
-import io.flutter.embedding.android.FlutterActivity
+import io.flutter.embedding.android.FlutterFragmentActivity
 import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugin.common.MethodChannel
 import java.io.File
@@ -19,18 +19,52 @@ import javax.crypto.KeyGenerator
 import javax.crypto.SecretKey
 import javax.crypto.spec.GCMParameterSpec
 
-class MainActivity : FlutterActivity() {
+class MainActivity : FlutterFragmentActivity() {
+    private val privacy by lazy { AppLock(this) }
+    private lateinit var screenOff: android.content.BroadcastReceiver
+    internal var active = false
+        private set
+
+    override fun onCreate(savedInstanceState: android.os.Bundle?) {
+        super.onCreate(savedInstanceState)
+        screenOff = watchScreenOff { privacy.screenOff() }
+        privacy.display()
+    }
+
+    override fun onResume() {
+        super.onResume()
+        active = true
+        privacy.display()
+    }
+
+    override fun onPause() {
+        active = false
+        privacy.leave(camera = pendingCapture != null)
+        super.onPause()
+    }
+
+    override fun onDestroy() {
+        unregisterReceiver(screenOff)
+        privacy.destroy()
+        super.onDestroy()
+    }
+
     private var pendingCapture: MethodChannel.Result? = null
     private val captureRequest = 4201
 
-    @Deprecated("FlutterActivity uses the legacy result callback")
+    @Deprecated("FlutterFragmentActivity uses the legacy result callback")
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        if (requestCode == AppLock.CREDENTIAL_REQUEST) {
+            privacy.credentialResult(resultCode)
+            return
+        }
         if (requestCode != captureRequest) {
             super.onActivityResult(requestCode, resultCode, data)
             return
         }
         val result = pendingCapture ?: return
         pendingCapture = null
+        if (resultCode == CameraActivity.INTERRUPTED) privacy.leave()
         when (resultCode) {
             RESULT_OK -> result.success(data?.getStringExtra("reference"))
             CameraActivity.DENIED -> result.error("denied", "Camera access is off.", null)
@@ -42,6 +76,7 @@ class MainActivity : FlutterActivity() {
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
         val messenger = flutterEngine.dartExecutor.binaryMessenger
+        privacy.register(MethodChannel(messenger, "folderfind/privacy"))
         MethodChannel(messenger, "folderfind/camera").setMethodCallHandler { call, result ->
             try {
                 when (call.method) {
@@ -53,7 +88,7 @@ class MainActivity : FlutterActivity() {
                         result.success(null)
                     }
                     "capture" -> {
-                        if (pendingCapture != null) {
+                        if (!privacy.canCapture || pendingCapture != null) {
                             result.error("busy", "Camera already open.", null)
                         } else {
                             pendingCapture = result

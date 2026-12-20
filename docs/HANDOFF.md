@@ -1,8 +1,17 @@
 # Session handoff · 20 December 2026
 
-Read [STATUS](STATUS.md) first. The `codex/camera-encrypted-photos` branch contains the 0.3.0 implementation and tests. Build 5 adds the startup fix on top of build 4’s illustration picker. The owner authorized an in-place update and a timed cold start to Home. The profile APK was installed successfully and the owner confirmed the startup appearance. No records or camera were opened.
+Read [STATUS](STATUS.md) first. The previous `codex/camera-encrypted-photos` branch contains the 0.3.0 implementation and tests. Build 5 adds the startup fix on top of build 4’s illustration picker. The owner authorized an in-place update and a timed cold start to Home. The profile APK was installed successfully and the owner confirmed the startup appearance. No records or camera were opened.
 
-## Startup checks
+## Device regression checklist · 0.4.0+6
+
+Use only disposable records in airplane mode. Verify the signer before an in-place upgrade. Never remove the owner’s real screen lock to test recovery. Use a separate test device for credential changes.
+
+1. **35–36** Verify lock starts off after upgrade and that recent apps hides a test record. Check Cancel, enable, Lock now and cold start. Inspect screenshots, screen recording and recent apps on Android 13+ and an older device. The older device blocks capture in both modes.
+2. **37** Without a phone credential, confirm the warning, normal browsing, Android settings shortcut and status refresh. Setting a phone credential should leave app lock off until explicitly enabled.
+3. **38–39** Try biometrics and PIN, pattern or password with and without biometrics enrolled. Check failed attempts, Back, Home, switching apps, phone lock, screen off during authentication and return from settings. Look for a content flash or a second prompt. Cancel disabling and restart to check persistence. Then authenticate to disable.
+4. Leave an unsaved editor and a bulk form. Check text after unlock. Try camera permission grant and denial, Back, Retake and Use photo without extra prompts. Background during preview and review should close protected capture and lock the editor. Verify saved images after restart. On a disposable device only, remove the phone credential with app lock enabled and verify setup and reauthentication are required.
+
+## Previous startup checks
 
 - Android reported a cold launch of 1,220 ms for profile build 5 and 3,077 ms for debug build 4, each measured once after installation. These times include different build modes. The Home controls were verified separately. No screenshots of the phone or visual measurements of the black interval were taken.
 - The profile APK contains the encrypted SQLite driver, the same signing certificate as build 4 and the new launch theme for Android 12+ and earlier versions. The build emitted a Cupertino icon font warning. FolderFind uses Material icons.
@@ -10,7 +19,9 @@ Read [STATUS](STATUS.md) first. The `codex/camera-encrypted-photos` branch conta
 - The first incremental Android debug build after consolidating splash resources failed to link `drawable/launch_background`. The file was present. Repeating the Gradle verification tasks with `--rerun-tasks` regenerated the resources and passed.
 - On the next authorized walkthrough, check a launch in both device themes and the transition to Home. The [README](../README.md#startup) explains how to reproduce the profile build.
 
-## Phone checks
+## Phone checks for regression testing
+
+The owner confirmed the v0.3.0 checks passed. GitHub main and tag v0.3.0 point to f7f0248. The local branch `codex/app-lock-privacy` now contains the v0.4.0+6 implementation. The in-place upgrade from v0.3.0+5 to v0.4.0+6 succeeded on Android 14 with matching signers and unchanged first-install time. No household data was inspected. The owner reported all applicable walkthrough steps passed. Separate coverage remains for screen 37 on an unsecured test device, older Android, screen recording, camera interruptions and unsaved forms.
 
 With authorization, use non-sensitive test objects and new temporary records only. Preserve the existing installation and all household data.
 
